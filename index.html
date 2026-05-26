@@ -12,7 +12,6 @@
       --text: #f0f0f0;
       --sub: #9aa0b4;
       --accent: #ff7120;
-      --accent2: #6a29e0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -29,105 +28,43 @@
       padding: 28px 24px 24px;
       text-align: center;
     }
-    .app-icon {
-      font-size: 42px;
-      display: block;
-      margin-bottom: 10px;
-    }
-    header h1 {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-    header p {
-      font-size: 13px;
-      color: var(--sub);
-    }
+    .app-icon { font-size: 42px; display: block; margin-bottom: 10px; }
+    header h1 { font-size: 22px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    header p { font-size: 13px; color: var(--sub); }
     nav {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      padding: 14px 24px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
+      display: flex; justify-content: center; gap: 12px;
+      padding: 14px 24px; background: var(--surface);
+      border-bottom: 1px solid var(--border); flex-wrap: wrap;
     }
     nav a {
-      color: var(--sub);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 16px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      transition: all 0.2s;
+      color: var(--sub); text-decoration: none; font-size: 13px;
+      font-weight: 600; padding: 6px 16px; border-radius: 20px;
+      border: 1px solid var(--border); transition: all 0.2s;
     }
     nav a:hover, nav a.active {
-      color: var(--accent);
-      border-color: var(--accent);
+      color: var(--accent); border-color: var(--accent);
       background: rgba(255,113,32,0.08);
     }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 32px 24px 64px;
-    }
-    .page-title {
-      font-size: 26px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .updated {
-      font-size: 12px;
-      color: var(--sub);
-      margin-bottom: 28px;
-    }
-    hr {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin-bottom: 28px;
-    }
+    main { max-width: 720px; margin: 0 auto; padding: 32px 24px 64px; }
+    .page-title { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .updated { font-size: 12px; color: var(--sub); margin-bottom: 28px; }
+    hr { border: none; border-top: 1px solid var(--border); margin-bottom: 28px; }
     .section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      margin-bottom: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px 22px; margin-bottom: 16px;
     }
-    .section h2 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .section p, .section li {
-      color: var(--sub);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-    .section ul {
-      list-style: none;
-      padding: 0;
-    }
-    .section ul li {
-      padding: 2px 0 2px 16px;
-      position: relative;
-    }
-    .section ul li::before {
-      content: "•";
-      color: var(--accent);
-      position: absolute;
-      left: 0;
-    }
+    .section h2 { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+    .section p, .section li { color: var(--sub); font-size: 14px; line-height: 1.8; }
+    .section ul { list-style: none; padding: 0; }
+    .section ul li { padding: 2px 0 2px 16px; position: relative; }
+    .section ul li::before { content: "•"; color: var(--accent); position: absolute; left: 0; }
+    .section p + p { margin-top: 8px; }
     footer {
-      text-align: center;
-      padding: 24px;
-      font-size: 12px;
-      color: var(--sub);
-      border-top: 1px solid var(--border);
+      text-align: center; padding: 24px; font-size: 12px;
+      color: var(--sub); border-top: 1px solid var(--border);
     }
     footer a { color: var(--accent); text-decoration: none; }
+    a { color: var(--accent); }
   </style>
 </head>
 <body>
@@ -157,12 +94,13 @@
     <h2>2. 収集する情報</h2>
     <p>本アプリは以下の情報を収集することがあります：</p>
     <ul>
-      <li>位置情報（現在地）: お祭り投稿時にのみ使用します</li>
-      <li>写真・画像: お祭り投稿時の任意の添付に使用します</li>
-      <li>メールアドレス: Apple/Google サインイン時にアカウント識別のため取得します</li>
-      <li>カレンダー: お祭りの予定をカレンダーに登録するためにアクセスします</li>
-      <li>アプリ利用情報: お気に入り祭り、表示履歴、購入状態など（端末内に保存）</li>
-      <li>デバイス情報: OSバージョン、デバイスモデル（不具合解析のため）</li>
+      <li><strong style="color:#f0f0f0">位置情報（現在地）</strong>: お祭り投稿時・周辺祭り表示のために使用します</li>
+      <li><strong style="color:#f0f0f0">写真・画像</strong>: お祭り投稿時の任意の添付に使用します</li>
+      <li><strong style="color:#f0f0f0">メールアドレス</strong>: Apple/Google サインイン時にアカウント識別のため取得します</li>
+      <li><strong style="color:#f0f0f0">カレンダー</strong>: お祭りの予定をカレンダーに登録する際にアクセスします（書き込みのみ）</li>
+      <li><strong style="color:#f0f0f0">広告識別子（IDFA）</strong>: Google AdMob による広告配信のために使用される場合があります</li>
+      <li><strong style="color:#f0f0f0">アプリ利用情報</strong>: お気に入り祭り・購入状態など（端末内に保存）</li>
+      <li><strong style="color:#f0f0f0">デバイス情報</strong>: OSバージョン・デバイスモデル（不具合解析のため）</li>
     </ul>
   </div>
 
@@ -170,40 +108,42 @@
     <h2>3. 情報の利用目的</h2>
     <p>収集した情報は以下の目的のために使用します：</p>
     <ul>
-      <li>本アプリの基本機能（地図表示・お祭り投稿・駐車場検索）の提供</li>
-      <li>カレンダーへのお祭り予定の登録</li>
+      <li>地図表示・お祭り投稿・駐車場検索などの基本機能の提供</li>
+      <li>お祭りの予定をカレンダーに自動登録する機能の提供</li>
       <li>アカウント管理とログイン認証</li>
-      <li>お気に入りのデバイス間同期</li>
+      <li>お気に入りの保存・同期</li>
       <li>サービス品質の向上と不具合の修正</li>
       <li>プレミアム会員機能の提供</li>
+      <li>広告の配信（無料プラン利用時）</li>
     </ul>
   </div>
 
   <div class="section">
-    <h2>4. 第三者への提供</h2>
+    <h2>4. 第三者への提供・利用するサービス</h2>
     <p>本アプリは以下の第三者サービスを利用しています：</p>
     <ul>
-      <li>Supabase: ユーザー認証およびデータベース管理</li>
-      <li>Apple Sign In / Google Sign In: ログイン認証</li>
-      <li>Apple StoreKit: プレミアム会員のサブスクリプション管理</li>
-      <li>Google AdMob: 広告配信（無料プラン利用時）</li>
+      <li><strong style="color:#f0f0f0">Supabase</strong>: ユーザー認証およびデータベース管理</li>
+      <li><strong style="color:#f0f0f0">Apple Sign In / Google Sign In</strong>: ログイン認証</li>
+      <li><strong style="color:#f0f0f0">Apple StoreKit</strong>: プレミアム会員のサブスクリプション管理</li>
+      <li><strong style="color:#f0f0f0">Google AdMob</strong>: 広告配信（無料プラン利用時）。AdMobは広告効果測定のため端末識別情報を使用する場合があります</li>
+      <li><strong style="color:#f0f0f0">Google User Messaging Platform</strong>: 広告に関する同意管理</li>
     </ul>
-    <p style="margin-top:10px;">これらの第三者は各社のプライバシーポリシーに従って情報を取り扱います。本アプリが収集した個人情報を、利用者の同意なく上記目的以外で第三者に提供することはありません。</p>
+    <p>各サービスのプライバシーポリシーは各社のWebサイトをご参照ください。本アプリが収集した個人情報を、利用者の同意なく上記目的以外で第三者に提供することはありません。</p>
   </div>
 
   <div class="section">
     <h2>5. データの保存と削除</h2>
     <ul>
       <li>お気に入りや設定情報は端末内（UserDefaults）に保存されます</li>
-      <li>アカウント関連データは Supabase のサーバーに保存されます</li>
+      <li>アカウント関連データは Supabase のサーバー（国外を含む）に保存されます</li>
       <li>アプリをアンインストールすると端末内のデータは削除されます</li>
-      <li>アカウント削除をご希望の場合は下記の連絡先までご連絡ください</li>
+      <li>アカウントの削除をご希望の場合は下記の連絡先までご連絡ください</li>
     </ul>
   </div>
 
   <div class="section">
     <h2>6. トラッキングについて</h2>
-    <p>本アプリはユーザーをアプリ外でトラッキングしません（App Tracking Transparency の同意取得は不要です）。</p>
+    <p>本アプリ自体はユーザーをアプリ外でトラッキングしません。ただし、Google AdMob による広告配信のため、広告識別子（IDFA）が使用される場合があります。iOS の「設定 → プライバシーとセキュリティ → トラッキング」から制限できます。</p>
   </div>
 
   <div class="section">
@@ -213,7 +153,7 @@
 
   <div class="section">
     <h2>8. ポリシーの変更</h2>
-    <p>本ポリシーは予告なく変更されることがあります。重要な変更があった場合はアプリ内でお知らせします。</p>
+    <p>本ポリシーは予告なく変更されることがあります。重要な変更があった場合はアプリ内でお知らせします。変更後も本アプリをご利用いただいた場合、変更に同意したものとみなされます。</p>
   </div>
 
   <div class="section">
@@ -221,7 +161,7 @@
     <p>本ポリシーに関するお問い合わせは以下までご連絡ください：</p>
     <ul>
       <li>運営: matto 開発チーム</li>
-      <li>メール: <a href="mailto:support@matto-app.example" style="color:var(--accent);">support@matto-app.example</a></li>
+      <li>メール: <a href="mailto:asaitsu0@gmail.com">asaitsu0@gmail.com</a></li>
     </ul>
   </div>
 </main>
